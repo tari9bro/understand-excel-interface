@@ -38,6 +38,49 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
 `
       );
 
+      // Add Windows offline batch script
+      zip.file(
+        "run-offline.bat",
+        `@echo off
+chcp 65001 >nul
+title مستكشف إكسل 2024 - مشغل العمل بدون إنترنت
+echo ========================================================
+echo   🎓 مستكشف إكسل 2024 (النسخة المحلية بالكامل بدون إنترنت)
+echo ========================================================
+echo.
+echo جاري تشغيل الخادم المحلي المؤقت...
+echo.
+python start-offline.py || python -m http.server 3000 || npx http-server -p 3000
+pause`
+      );
+
+      // Add Python offline server script
+      zip.file(
+        "start-offline.py",
+        `import http.server
+import socketserver
+import webbrowser
+import os
+
+PORT = 3000
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+Handler = http.server.SimpleHTTPRequestHandler
+
+print("========================================================")
+print("  🎓 مستكشف إكسل 2024 — يعمل محلياً بدون إنترنت 100%")
+print("========================================================")
+print(f"جاري فتح التطبيق على الرابط المحلي: http://localhost:{PORT}")
+print("أغلق هذه النافذة فقط عند الانتهاء من التعلم.")
+
+webbrowser.open(f"http://localhost:{PORT}")
+
+with socketserver.TCPServer(("", PORT), Handler) as httpd:
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\\nتم إيقاف الخادم المحلي. شكراً لاستخدامك مستكشف إكسل!")`
+      );
+
       // Add local offline launcher HTML
       zip.file(
         "offline-start.html",
@@ -59,7 +102,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
   <div class="box">
     <h1>🎓 مستكشف إكسل 2024 (النسخة المحلية بالكامل)</h1>
     <p>أهلاً بك يا أستاذي الفاضل ويا أبنائي الطلبة!</p>
-    <p>هذه الحزمة تعمل 100% دون إنترنت. لبدء الاستكشاف والتعلم والتفاعل مع واجهة إكسل وشرح الأزرار والجداول التطبيقية، انقر على الزر أدناه:</p>
+    <p>هذه الحزمة تعمل 100% دون إنترنت. فقط انقر نقراً مزدوجاً على ملف <strong>run-offline.bat</strong> أو افتح <strong>index.html</strong> مباشرة لبدء الاستكشاف والتعلم والتفاعل:</p>
     <a class="btn" href="./index.html">تشغيل تطبيق إكسل الآن 🚀</a>
   </div>
 </body>
