@@ -206,7 +206,7 @@ export function PdfLessonModal({ isOpen, onClose }: PdfLessonModalProps) {
 
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href="/lecon_interface_excel_2024.html"
+              href={`${import.meta.env.BASE_URL}lecon_interface_excel_2024.html`}
               target="_blank"
               rel="noopener noreferrer"
               title="فتح الدرس في صفحة مستقلة"
