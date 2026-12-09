@@ -253,6 +253,10 @@ export function InspectorPanel({
           <p className="text-[11.5px] leading-relaxed text-slate-700">
             «لا تخافوا من واجهة إكسل الكبيرة؛ كل زر تنقرون عليه هو مهارة جديدة تكتسبونها! جرّبوا بحرية، فالتجربة سر الإبداع والتفوق 🚀💪»
           </p>
+          <div className="flex items-center gap-1.5 text-[10.5px] text-[#14532D] font-semibold pt-0.5 border-t border-[#107C41]/15">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span>يعمل 100% في المتصفح بالكامل بدون إنترنت (Offline PWA) ⚡</span>
+          </div>
         </div>
 
         {mode === 'inspect' && searchQuery.trim().length > 0 ? (

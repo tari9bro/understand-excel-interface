@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FileBackstage } from './components/FileBackstage';
 import { FormulaBar } from './components/FormulaBar';
 import { InspectorMode, InspectorPanel } from './components/InspectorPanel';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PdfLessonModal } from './components/PdfLessonModal';
 import { Ribbon } from './components/Ribbon';
 import { SpreadsheetGrid } from './components/SpreadsheetGrid';
@@ -382,6 +383,9 @@ export default function App() {
         isOpen={isLessonModalOpen}
         onClose={() => setIsLessonModalOpen(false)}
       />
+
+      {/* Offline Status & Local Cache Connectivity Indicator */}
+      <OfflineIndicator />
     </div>
   );
 }

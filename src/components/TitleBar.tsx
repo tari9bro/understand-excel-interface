@@ -6,6 +6,7 @@ import {
   Search,
   Undo2,
 } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TitleBarProps {
   selectedControlId: string;
@@ -155,8 +156,10 @@ export function TitleBar({
         </button>
       </div>
 
-      {/* Right: Lesson PDF Button + White "Connexion" Account Button */}
+      {/* Right: Offline Install + Lesson PDF Button + White "Connexion" Account Button */}
       <div className="flex items-center gap-1.5 shrink-0">
+        <PWAInstallButton variant="compact" />
+
         {onOpenLessonModal && (
           <button
             type="button"

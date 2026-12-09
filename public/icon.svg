@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="excelGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#15803D" />
+      <stop offset="100%" stop-color="#0D542B" />
+    </linearGradient>
+    <linearGradient id="sheetBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Base Rounded Container -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+
+  <!-- Sheet Representation in Background -->
+  <g filter="url(#shadow)">
+    <rect x="180" y="100" width="232" height="312" rx="20" fill="url(#sheetBg)" stroke="#334155" stroke-width="4" />
+    <!-- Grid Cells -->
+    <line x1="180" y1="165" x2="412" y2="165" stroke="#334155" stroke-width="3" />
+    <line x1="180" y1="230" x2="412" y2="230" stroke="#334155" stroke-width="3" />
+    <line x1="180" y1="295" x2="412" y2="295" stroke="#334155" stroke-width="3" />
+    <line x1="180" y1="360" x2="412" y2="360" stroke="#334155" stroke-width="3" />
+    <line x1="295" y1="100" x2="295" y2="412" stroke="#334155" stroke-width="3" />
+
+    <!-- Cell Highlights -->
+    <rect x="184" y="104" width="107" height="58" fill="#166534" fill-opacity="0.35" />
+    <rect x="298" y="233" width="111" height="59" fill="#107C41" fill-opacity="0.4" />
+  </g>
+
+  <!-- Front Excel 2024 Green Badge with 'X' -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="136" width="240" height="240" rx="36" fill="url(#excelGreen)" stroke="#4ADE80" stroke-width="3" />
+    <!-- Bold 'X' Letter -->
+    <path d="M 155 190 L 195 256 L 155 322 L 185 322 L 210 278 L 235 322 L 265 322 L 225 256 L 265 190 L 235 190 L 210 234 L 185 190 Z" fill="#FFFFFF" />
+  </g>
+
+  <!-- Top Right Small Accent -->
+  <circle cx="410" cy="102" r="12" fill="#22C55E" />
+</svg>
