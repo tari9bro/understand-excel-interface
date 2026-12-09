@@ -1,0 +1,6 @@
+{
+  "name": "مستكشف إكسل — دليل واجهة Excel بالفرنسية",
+  "description": "محاكاة تفاعلية لواجهة Microsoft Excel باللغة الفرنسية مع شروحات تعليمية باللغة العربية للطلبة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
